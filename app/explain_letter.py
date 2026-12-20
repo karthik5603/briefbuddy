@@ -1,5 +1,5 @@
 """
-BriefBuddy - step 2
+BriefBuddy - step 2 (v2: few-shot prompt)
 Photo of a German letter -> OCR text -> local LLM -> structured explanation.
 
 Run:  python app\explain_letter.py              (uses samples/test.png)
@@ -7,6 +7,7 @@ Run:  python app\explain_letter.py              (uses samples/test.png)
 """
 import json
 import sys
+from datetime import date
 from typing import Literal, Optional
 
 import ollama
@@ -19,44 +20,77 @@ MODEL = "llama3.2:3b"
 
 
 # 1. The shape of the answer we want from the LLM.
-#    Pydantic turns this into a JSON schema, and Ollama forces the model to follow it.
 class LetterInfo(BaseModel):
     sender: str = Field(description="Organisation that sent the letter")
-    letter_type: str = Field(description="Type of letter in English, e.g. payment reminder, tax request")
-    summary_en: str = Field(description="2-3 sentence explanation in simple English")
+    letter_type: str = Field(description="Type of letter, in ENGLISH, e.g. 'payment reminder'")
+    summary_en: str = Field(description="2-3 sentences in simple English. Mention the amount and deadline if there are any.")
     deadline: Optional[str] = Field(description="Deadline exactly as written in the letter (DD.MM.YYYY), or null")
     amount_eur: Optional[float] = Field(description="Amount of money to pay in EUR, or null")
     reference_number: Optional[str] = Field(description="Customer number, Aktenzeichen or similar, or null")
-    required_action: str = Field(description="What the reader must do, in simple English")
+    required_action: str = Field(description="What the reader must do, in simple English, including amount and deadline")
     urgency: Literal["low", "medium", "high"]
 
 
-# 2. OCR: read the German text from the image.
+# 2. Instructions + ONE worked example (few-shot prompting).
+#    The example letter is different from the test letter on purpose,
+#    so the model learns the STYLE of a good answer, not the content.
+SYSTEM_PROMPT = """You help international students in Germany understand official German letters.
+Rules:
+- Write every text field in simple ENGLISH, never in German.
+- Only use information that is actually in the letter. If something is missing, use null.
+- summary_en: 2-3 sentences. Say who wrote, what they want, and mention amount and deadline.
+- urgency:
+  high   = deadline within 7 days, OR legal consequences (Mahnbescheid, Vollstreckung, Pfändung, court)
+  medium = something must be done or paid by a deadline more than 7 days away
+  low    = information only, nothing to do
+"""
+
+EXAMPLE_LETTER = """ARD ZDF Deutschlandradio Beitragsservice
+Beitragsnummer: 512 893 774
+Zahlungsaufforderung
+Für den Zeitraum 01.10.2026 bis 31.12.2026 ist ein Betrag von 55,08 EUR fällig.
+Bitte zahlen Sie bis zum 15.01.2027."""
+
+EXAMPLE_ANSWER = {
+    "sender": "ARD ZDF Deutschlandradio Beitragsservice",
+    "letter_type": "payment request (broadcasting fee)",
+    "summary_en": "The broadcasting fee service (often called GEZ) asks you to pay the TV and radio fee "
+                  "for October to December 2026. You need to pay 55.08 EUR by 15.01.2027.",
+    "deadline": "15.01.2027",
+    "amount_eur": 55.08,
+    "reference_number": "512 893 774",
+    "required_action": "Transfer 55.08 EUR to the Beitragsservice by 15.01.2027, using your Beitragsnummer as reference.",
+    "urgency": "medium",
+}
+
+
+# 3. OCR: read the German text from the image.
 def read_letter(image_path: str) -> str:
     text = pytesseract.image_to_string(Image.open(image_path), lang="deu")
-    # Drop empty lines and very short junk lines (stray marks, status bars)
     lines = [line.strip() for line in text.splitlines()]
     return "\n".join(line for line in lines if len(line) > 3)
 
 
-# 3. LLM: explain the letter and fill in the fields.
+# 4. LLM: explain the letter and fill in the fields.
 def explain_letter(letter_text: str) -> LetterInfo:
-    prompt = (
-        "You help international students understand German official letters.\n"
-        "Read the letter below and fill in the fields.\n"
-        "Only use information that is actually in the letter. If something is missing, use null.\n\n"
-        f"LETTER:\n{letter_text}"
-    )
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT + f"\nToday's date is {date.today():%d.%m.%Y}."},
+        # the worked example: a fake user question + the ideal answer
+        {"role": "user", "content": f"LETTER:\n{EXAMPLE_LETTER}"},
+        {"role": "assistant", "content": json.dumps(EXAMPLE_ANSWER, ensure_ascii=False)},
+        # the real letter
+        {"role": "user", "content": f"LETTER:\n{letter_text}"},
+    ]
     response = ollama.chat(
         model=MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        format=LetterInfo.model_json_schema(),  # force structured JSON output
-        options={"temperature": 0},             # same input -> same answer
+        messages=messages,
+        format=LetterInfo.model_json_schema(),
+        options={"temperature": 0},
     )
     return LetterInfo.model_validate_json(response.message.content)
 
 
-# 4. Sanity check: did the model invent a deadline that isn't in the letter?
+# 5. Sanity check: did the model invent a deadline that isn't in the letter?
 def check_deadline(info: LetterInfo, letter_text: str) -> None:
     if info.deadline and info.deadline not in letter_text:
         print(f"WARNING: deadline '{info.deadline}' not found in the letter text - check it manually!")
