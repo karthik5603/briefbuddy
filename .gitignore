@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Never commit real letters - only fake samples
+letters/
+private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
