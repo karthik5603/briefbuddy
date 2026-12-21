@@ -11,3 +11,6 @@ private/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# built skill package
+dist/

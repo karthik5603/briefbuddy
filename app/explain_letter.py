@@ -4,11 +4,13 @@ Photo of a German letter -> OCR text -> local LLM -> structured explanation.
 
 Run:  python app/explain_letter.py              (uses samples/test.png)
       python app/explain_letter.py samples/other.png
+      python app/explain_letter.py letter.png --json   (only the result, used by the skill)
 """
 import json
 import re
 import sys
 from datetime import date
+from pathlib import Path
 from typing import Literal, Optional
 
 import ollama
@@ -16,7 +18,10 @@ import pytesseract
 from PIL import Image
 from pydantic import BaseModel, Field
 
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+WINDOWS_TESSERACT = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+if WINDOWS_TESSERACT.exists():
+    pytesseract.pytesseract.tesseract_cmd = str(WINDOWS_TESSERACT)
+# on macOS/Linux, Tesseract is found on the PATH
 MODEL = "llama3.2:3b"
 
 
@@ -121,16 +126,19 @@ def check_deadline(info: LetterInfo, letter_text: str) -> None:
 
 
 if __name__ == "__main__":
-    image_path = sys.argv[1] if len(sys.argv) > 1 else "samples/test.png"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    json_only = "--json" in sys.argv
+    image_path = args[0] if args else "samples/test.png"
 
-    print("Reading letter with OCR...")
+    if not json_only:
+        print("Reading letter with OCR...")
     text = read_letter(image_path)
-    print("-" * 50)
-    print(text)
-    print("-" * 50)
+    if not json_only:
+        print("-" * 50)
+        print(text)
+        print("-" * 50)
+        print("Asking the LLM (this can take 20-60 seconds on a laptop)...")
 
-    print("Asking the LLM (this can take 20-60 seconds on a laptop)...")
     info = explain_letter(text)
-
     print(json.dumps(info.model_dump(), indent=2, ensure_ascii=False))
     check_deadline(info, text)
