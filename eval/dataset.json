@@ -1,0 +1,62 @@
+[
+  {
+    "id": "letter_01",
+    "type": "tax return request",
+    "text": "Finanzamt Leipzig II\nSteuernummer: 231/456/78901\n\nAufforderung zur Abgabe der Einkommensteuererklärung 2025\n\nSehr geehrter Herr Muster,\n\nnach unseren Unterlagen sind Sie verpflichtet, eine Einkommensteuererklärung\nfür das Jahr 2025 abzugeben. Bitte reichen Sie die Erklärung\nbis zum 31.03.2027 über ELSTER ein.\n\nMit freundlichen Grüßen\nIhr Finanzamt",
+    "expected": {"deadline": "31.03.2027", "amount_eur": null, "reference_number": "231/456/78901", "urgency": "medium"}
+  },
+  {
+    "id": "letter_02",
+    "type": "health insurance document request",
+    "text": "AOK PLUS\nVersichertennummer: A123456789\n\nAnforderung einer Immatrikulationsbescheinigung\n\nSehr geehrter Herr Muster,\n\nfür die Fortführung Ihrer studentischen Krankenversicherung benötigen\nwir eine aktuelle Immatrikulationsbescheinigung für das Sommersemester 2027.\nBitte senden Sie uns diese bis zum 28.02.2027 zu.\n\nMit freundlichen Grüßen\nIhre AOK PLUS",
+    "expected": {"deadline": "28.02.2027", "amount_eur": null, "reference_number": "A123456789", "urgency": "medium"}
+  },
+  {
+    "id": "letter_03",
+    "type": "residence permit appointment",
+    "text": "Stadt Leipzig - Ausländerbehörde\nAktenzeichen: AB-2026-44817\n\nEinladung zur Verlängerung Ihres Aufenthaltstitels\n\nSehr geehrter Herr Muster,\n\nfür die Verlängerung Ihres Aufenthaltstitels haben wir einen Termin\nam 18.03.2027 um 09:30 Uhr für Sie reserviert.\nBitte bringen Sie Ihren Reisepass, ein biometrisches Foto\nund einen Nachweis über Ihre Krankenversicherung mit.\n\nMit freundlichen Grüßen\nIhre Ausländerbehörde",
+    "expected": {"deadline": "18.03.2027", "amount_eur": null, "reference_number": "AB-2026-44817", "urgency": "medium"}
+  },
+  {
+    "id": "letter_04",
+    "type": "final debt collection warning",
+    "text": "Creditreform Inkasso GmbH\nAktenzeichen: 26-1234567-0-3\n\nLetzte Mahnung vor gerichtlichem Mahnverfahren\n\nSehr geehrter Herr Muster,\n\ntrotz mehrerer Erinnerungen ist die Forderung noch offen.\nBitte zahlen Sie den Gesamtbetrag von 247,30 EUR bis zum 22.01.2027.\nAndernfalls beantragen wir einen Mahnbescheid und leiten\ndie Zwangsvollstreckung ein.\n\nMit freundlichen Grüßen\nCreditreform Inkasso GmbH",
+    "expected": {"deadline": "22.01.2027", "amount_eur": 247.30, "reference_number": "26-1234567-0-3", "urgency": "high"}
+  },
+  {
+    "id": "letter_05",
+    "type": "registration confirmation (info only)",
+    "text": "Stadt Leipzig - Bürgeramt\nVorgangsnummer: BA-778201\n\nBestätigung Ihrer Anmeldung\n\nSehr geehrter Herr Muster,\n\nhiermit bestätigen wir, dass Ihre Anmeldung unter der neuen Adresse\nerfolgreich im Melderegister eingetragen wurde.\nSie müssen nichts weiter tun.\n\nMit freundlichen Grüßen\nIhr Bürgeramt",
+    "expected": {"deadline": null, "amount_eur": null, "reference_number": "BA-778201", "urgency": "low"}
+  },
+  {
+    "id": "letter_06",
+    "type": "utility cost statement",
+    "text": "Hausverwaltung Schmidt & Partner\nMietvertragsnummer: MV-7781\n\nBetriebskostenabrechnung 2025\n\nSehr geehrter Herr Muster,\n\nanbei erhalten Sie die Betriebskostenabrechnung für das Jahr 2025.\nAus der Abrechnung ergibt sich eine Nachzahlung von 312,45 EUR.\nBitte überweisen Sie den Betrag bis zum 28.02.2027.\n\nMit freundlichen Grüßen\nHausverwaltung Schmidt & Partner",
+    "expected": {"deadline": "28.02.2027", "amount_eur": 312.45, "reference_number": "MV-7781", "urgency": "medium"}
+  },
+  {
+    "id": "letter_07",
+    "type": "pension insurance number (info only)",
+    "text": "Deutsche Rentenversicherung Mitteldeutschland\nVersicherungsnummer: 65 150603 C 512\n\nIhre Versicherungsnummer\n\nSehr geehrter Herr Muster,\n\nwir haben für Sie ein Versicherungskonto eingerichtet.\nIhre Versicherungsnummer finden Sie oben. Bitte geben Sie diese\nNummer bei Ihrem Arbeitgeber an. Eine Antwort ist nicht erforderlich.\n\nMit freundlichen Grüßen\nDeutsche Rentenversicherung",
+    "expected": {"deadline": null, "amount_eur": null, "reference_number": "65 150603 C 512", "urgency": "low"}
+  },
+  {
+    "id": "letter_08",
+    "type": "parking fine",
+    "text": "Stadt Leipzig - Bußgeldstelle\nAktenzeichen: 502.123456.7\n\nVerwarnung mit Verwarnungsgeld\n\nSehr geehrter Herr Muster,\n\nIhnen wird vorgeworfen, am 02.12.2026 im Halteverbot geparkt zu haben.\nDas Verwarnungsgeld beträgt 35,00 EUR.\nBitte zahlen Sie den Betrag bis zum 05.02.2027.\n\nMit freundlichen Grüßen\nIhre Bußgeldstelle",
+    "expected": {"deadline": "05.02.2027", "amount_eur": 35.00, "reference_number": "502.123456.7", "urgency": "medium"}
+  },
+  {
+    "id": "letter_09",
+    "type": "tax assessment with back payment",
+    "text": "Finanzamt Leipzig II\nSteuernummer: 231/456/78901\n\nBescheid für 2024 über Einkommensteuer\n\nSehr geehrter Herr Muster,\n\naufgrund Ihrer Einkommensteuererklärung ergibt sich eine\nNachzahlung in Höhe von 186,00 EUR.\nDer Betrag ist fällig am 25.02.2027.\n\nMit freundlichen Grüßen\nIhr Finanzamt",
+    "expected": {"deadline": "25.02.2027", "amount_eur": 186.00, "reference_number": "231/456/78901", "urgency": "medium"}
+  },
+  {
+    "id": "letter_10",
+    "type": "health insurance arrears with enforcement threat",
+    "text": "Techniker Krankenkasse\nMitgliedsnummer: TK-55093321\n\nMahnung - Beitragsrückstand\n\nSehr geehrter Herr Muster,\n\nfür Ihre Krankenversicherung besteht ein Beitragsrückstand\nvon 220,00 EUR einschließlich Säumniszuschlägen.\nBitte zahlen Sie bis zum 30.01.2027. Andernfalls müssen wir\ndie Zwangsvollstreckung einleiten.\n\nMit freundlichen Grüßen\nIhre Techniker Krankenkasse",
+    "expected": {"deadline": "30.01.2027", "amount_eur": 220.00, "reference_number": "TK-55093321", "urgency": "high"}
+  }
+]

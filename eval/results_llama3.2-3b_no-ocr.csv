@@ -1,0 +1,11 @@
+id,seconds,deadline_expected,deadline_got,deadline_ok,amount_eur_expected,amount_eur_got,amount_eur_ok,reference_number_expected,reference_number_got,reference_number_ok,urgency_expected,urgency_got,urgency_ok
+letter_01,9.8,31.03.2027,31.03.2027,True,,,True,231/456/78901,,False,medium,medium,True
+letter_02,9.2,28.02.2027,28.02.2027,True,,,True,A123456789,,False,medium,low,False
+letter_03,10.8,18.03.2027,18.03.2027,True,,,True,AB-2026-44817,,False,medium,low,False
+letter_04,12.2,22.01.2027,22.01.2027,True,247.3,247.3,True,26-1234567-0-3,Aktenzeichen: 26-1234567-0-3,False,high,high,True
+letter_05,7.4,,null,False,,,True,BA-778201,BA-778201,True,low,low,True
+letter_06,10.2,28.02.2027,28.02.2027,True,312.45,312.45,True,MV-7781,MV-7781,True,medium,medium,True
+letter_07,10.7,,null,False,,,True,65 150603 C 512,65 150603 C 512,True,low,low,True
+letter_08,10.8,05.02.2027,05.02.2027,True,35.0,35.0,True,502.123456.7,,False,medium,medium,True
+letter_09,9.5,25.02.2027,25.02.2027,True,186.0,186.0,True,231/456/78901,,False,medium,high,False
+letter_10,11.2,30.01.2027,30.01.2027,True,220.0,220.0,True,TK-55093321,TK-55093321,True,high,high,True
