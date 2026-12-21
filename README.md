@@ -6,6 +6,8 @@ Take a photo of a letter from the Finanzamt, your health insurance, the Ausländ
 
 Everything runs **locally on your machine**. The letter never leaves your computer, which matters when it contains your name, address, tax number or residence status.
 
+**Available as an AI agent skill:** BriefBuddy is published on [Agensi](https://www.agensi.io/skills/briefbuddy-explain-german-official-letters), so you can run it from Claude Code, Cursor, Codex CLI and other agents that support SKILL.md.
+
 > ⚠️ BriefBuddy is not legal advice. Always double-check important letters, especially deadlines, with the sender or an advisor.
 
 ## Example
@@ -109,4 +111,4 @@ python app/explain_letter.py path/to/letter.png
 
 ## Tech stack
 
-Python · Tesseract · Ollama (Llama 3.2 3B) · Pydantic
+Python · Tesseract · Ollama (Llama 3.2 3B) · Pydantic · SKILL.md (agent skill)
