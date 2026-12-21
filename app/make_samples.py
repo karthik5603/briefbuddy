@@ -2,7 +2,7 @@
 Turns the fake letters in eval/dataset.json into PNG images,
 so the evaluation tests the full pipeline (OCR + LLM), like a real scan.
 
-Run once:  python app\make_samples.py
+Run once:  python app/make_samples.py
 """
 import json
 from pathlib import Path

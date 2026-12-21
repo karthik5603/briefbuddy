@@ -2,10 +2,11 @@
 BriefBuddy - step 2 (v2: few-shot prompt)
 Photo of a German letter -> OCR text -> local LLM -> structured explanation.
 
-Run:  python app\explain_letter.py              (uses samples/test.png)
-      python app\explain_letter.py samples\other.png
+Run:  python app/explain_letter.py              (uses samples/test.png)
+      python app/explain_letter.py samples/other.png
 """
 import json
+import re
 import sys
 from datetime import date
 from typing import Literal, Optional
@@ -39,10 +40,16 @@ Rules:
 - Write every text field in simple ENGLISH, never in German.
 - Only use information that is actually in the letter. If something is missing, use null.
 - summary_en: 2-3 sentences. Say who wrote, what they want, and mention amount and deadline.
+- reference_number: German letters label it in many ways, e.g. Kundennummer, Steuernummer,
+  Aktenzeichen, Versichertennummer, Mitgliedsnummer, Vorgangsnummer, Beitragsnummer,
+  Versicherungsnummer, Mietvertragsnummer. Return ONLY the number itself, without the label.
+- If there is no deadline or amount, return JSON null (not the text "null").
 - urgency:
   high   = deadline within 7 days, OR legal consequences (Mahnbescheid, Vollstreckung, Pfändung, court)
   medium = something must be done or paid by a deadline more than 7 days away
   low    = information only, nothing to do
+  A normal bill, tax assessment or fine with a deadline is medium, not high.
+  A request to send a document or attend an appointment is medium, not low.
 """
 
 EXAMPLE_LETTER = """ARD ZDF Deutschlandradio Beitragsservice
@@ -87,10 +94,27 @@ def explain_letter(letter_text: str) -> LetterInfo:
         format=LetterInfo.model_json_schema(),
         options={"temperature": 0},
     )
-    return LetterInfo.model_validate_json(response.message.content)
+    return clean_up(LetterInfo.model_validate_json(response.message.content))
 
 
-# 5. Sanity check: did the model invent a deadline that isn't in the letter?
+# 5. Cleanup: fix small formatting mistakes the model makes.
+#    Rules in code are 100% reliable - don't ask the LLM for what code can do.
+EMPTY_VALUES = {"", "null", "none", "n/a", "-"}
+
+
+def clean_up(info: LetterInfo) -> LetterInfo:
+    # the word "null" instead of a real empty value
+    for field in ("deadline", "reference_number"):
+        value = getattr(info, field)
+        if value is not None and value.strip().lower() in EMPTY_VALUES:
+            setattr(info, field, None)
+    # "Aktenzeichen: 26-1234567-0-3" -> "26-1234567-0-3"
+    if info.reference_number and ":" in info.reference_number:
+        info.reference_number = info.reference_number.split(":")[-1].strip()
+    return info
+
+
+# 6. Sanity check: did the model invent a deadline that isn't in the letter?
 def check_deadline(info: LetterInfo, letter_text: str) -> None:
     if info.deadline and info.deadline not in letter_text:
         print(f"WARNING: deadline '{info.deadline}' not found in the letter text - check it manually!")

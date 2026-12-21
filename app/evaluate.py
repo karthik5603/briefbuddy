@@ -1,8 +1,8 @@
 """
 Scores BriefBuddy on the fake letters in eval/dataset.json.
 
-Run:  python app\evaluate.py           (full pipeline: image -> OCR -> LLM)
-      python app\evaluate.py --no-ocr  (give the LLM the clean text, skip OCR)
+Run:  python app/evaluate.py           (full pipeline: image -> OCR -> LLM)
+      python app/evaluate.py --no-ocr  (give the LLM the clean text, skip OCR)
 
 Comparing both runs shows whether mistakes come from OCR or from the LLM.
 """
