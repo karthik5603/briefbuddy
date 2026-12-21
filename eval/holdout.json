@@ -1,0 +1,32 @@
+[
+  {
+    "id": "holdout_01",
+    "type": "rent arrears (thousands separator, euro sign)",
+    "text": "Studentenwerk Leipzig\nUnser Zeichen: SW-2026-0912\n\nZahlungsrückstand Miete\n\nSehr geehrter Herr Muster,\n\nfür Ihr Zimmer im Wohnheim besteht derzeit ein Mietrückstand\nin Höhe von 1.250,00 €.\nWir bitten Sie, den Betrag spätestens zum 15.02.2027 zu überweisen.\n\nFreundliche Grüße\nStudentenwerk Leipzig",
+    "expected": {"deadline": "15.02.2027", "amount_eur": 1250.00, "reference_number": "SW-2026-0912", "urgency": "medium"}
+  },
+  {
+    "id": "holdout_02",
+    "type": "train fare penalty (short label Az.)",
+    "text": "DB Fernverkehr AG - Fahrgeldnachforderung\nAz.: EBE-4471983\n\nErhöhtes Beförderungsentgelt\n\nSehr geehrter Fahrgast,\n\nbei einer Fahrkartenkontrolle am 03.12.2026 konnten Sie\nkeinen gültigen Fahrschein vorzeigen.\nDas erhöhte Beförderungsentgelt beträgt 60,00 €.\nBitte zahlen Sie bis zum 12.02.2027.\n\nMit freundlichen Grüßen\nDB Fernverkehr AG",
+    "expected": {"deadline": "12.02.2027", "amount_eur": 60.00, "reference_number": "EBE-4471983", "urgency": "medium"}
+  },
+  {
+    "id": "holdout_03",
+    "type": "bailiff visit (enforcement)",
+    "text": "Amtsgericht Leipzig - Gerichtsvollzieherin Weber\nGeschäftszeichen: DR II 512/26\n\nAnkündigung der Zwangsvollstreckung\n\nSehr geehrter Herr Muster,\n\nich bin mit der Zwangsvollstreckung über 1.874,20 € beauftragt.\nZahlen Sie den Betrag bis zum 14.01.2027, sonst werde ich\neine Pfändung in Ihrer Wohnung durchführen.\n\nWeber\nGerichtsvollzieherin",
+    "expected": {"deadline": "14.01.2027", "amount_eur": 1874.20, "reference_number": "DR II 512/26", "urgency": "high"}
+  },
+  {
+    "id": "holdout_04",
+    "type": "semester fee",
+    "text": "Hochschule Leipzig - Studierendensekretariat\nMatrikelnummer: 100004417\n\nRückmeldung zum Sommersemester 2027\n\nLiebe Studierende, lieber Studierender,\n\nbitte überweisen Sie den Semesterbeitrag von 245,00 EUR\nbis zum 31.01.2027, um sich für das Sommersemester zurückzumelden.\n\nMit freundlichen Grüßen\nIhr Studierendensekretariat",
+    "expected": {"deadline": "31.01.2027", "amount_eur": 245.00, "reference_number": "100004417", "urgency": "medium"}
+  },
+  {
+    "id": "holdout_05",
+    "type": "meter reading confirmation (info only)",
+    "text": "Leipziger Stadtwerke\nVertragskonto: 8800123456\n\nBestätigung Ihres Zählerstands\n\nSehr geehrter Herr Muster,\n\nvielen Dank für die Übermittlung Ihres Zählerstands.\nWir haben ihn erfasst. Für Sie entsteht kein Handlungsbedarf.\n\nMit freundlichen Grüßen\nIhre Leipziger Stadtwerke",
+    "expected": {"deadline": null, "amount_eur": null, "reference_number": "8800123456", "urgency": "low"}
+  }
+]
